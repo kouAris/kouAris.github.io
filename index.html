@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aris Kouache</title>
-<meta name="description" content="Aris Kouache, AI student at ENSIA (Algeria). Projects: Orbit, drone delivery optimization, FPL prediction, TradePilot, Dlala and more.">
+<meta name="description" content="Aris Kouache, AI student at ENSIA (Algeria). Projects: Orbit, drone delivery optimization, FPL prediction, CPI time series, TradePilot, Dlala and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
@@ -135,8 +135,9 @@
         <text x="200" y="207" text-anchor="middle" fill="var(--paper)" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="20">AK</text>
         <g class="spin-in">
           <a href="#orbit" aria-label="Orbit"><title>Orbit</title><circle cx="295" cy="200" r="11" fill="var(--cobalt)"/></a>
-          <a href="#drones" aria-label="Drone Delivery Optimization"><title>Drone Delivery Optimization</title><circle cx="152.5" cy="282.3" r="11" fill="var(--cobalt)"/></a>
-          <a href="#fpl" aria-label="FPL Team Prediction"><title>FPL Team Prediction</title><circle cx="152.5" cy="117.7" r="11" fill="var(--cobalt)"/></a>
+          <a href="#drones" aria-label="Drone Delivery Optimization"><title>Drone Delivery Optimization</title><circle cx="200" cy="295" r="11" fill="var(--cobalt)"/></a>
+          <a href="#fpl" aria-label="FPL Team Prediction"><title>FPL Team Prediction</title><circle cx="105" cy="200" r="11" fill="var(--cobalt)"/></a>
+          <a href="#cpi" aria-label="CPI Time Series Analysis"><title>CPI Time Series Analysis</title><circle cx="200" cy="105" r="11" fill="var(--cobalt)"/></a>
         </g>
         <g class="spin-out">
           <a href="#tradepilot" aria-label="TradePilot"><title>TradePilot</title><circle cx="200" cy="25" r="11" fill="var(--lilac)"/></a>
@@ -186,6 +187,18 @@
       <div class="body">
         <p class="desc">Pulls Fantasy Premier League data, predicts each player's points with a regression model and builds the best squad within the budget. A Streamlit app lets you explore the predictions.</p>
         <ul class="stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Streamlit</li></ul>
+      </div>
+    </article>
+
+    <article class="project mine" id="cpi">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3><a href="https://github.com/kouAris/cpi-time-series-analysis">CPI Time Series Analysis</a></h3>
+        <p class="owner">Time series project</p>
+      </div>
+      <div class="body">
+        <p class="desc">Models the monthly U.S. Consumer Price Index from 1947 to 2025. It stabilizes and differences the series, compares ARIMA and seasonal ARIMA models, then checks the chosen model with fixed and rolling forecasts.</p>
+        <ul class="stack"><li>R</li><li>forecast</li><li>tseries</li><li>ggplot2</li></ul>
       </div>
     </article>
   </section>
