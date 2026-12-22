@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aris Kouache</title>
+<meta name="description" content="Aris Kouache, AI student at ENSIA (Algeria). Projects: Orbit, WAI, TradePilot, Dlala and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f4f8;
+    --ink: #172036;
+    --mist: #5b6480;
+    --line: #d5dae6;
+    --cobalt: #2f4bff;
+    --lilac: #b3a4ff;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    min-height: min(92vh, 52rem);
+    padding: 3rem 0 2rem;
+  }
+  .hero h1 {
+    font: 800 clamp(3.4rem, 10vw, 7.5rem)/0.88 var(--display);
+    font-variation-settings: "wdth" 78;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.75rem;
+  }
+  .hero h1 span { display: block; font-weight: 400; color: var(--mist); }
+  .intro { font-size: 1.25rem; max-width: 30rem; margin: 0 0 1.75rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; font-weight: 700; }
+  .links a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .links a:hover { color: var(--cobalt); }
+
+  /* Orbit */
+  .orbit { width: 100%; max-width: 30rem; justify-self: end; }
+  .orbit svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .spin-in  { transform-origin: 200px 200px; animation: spin 38s linear infinite; }
+  .spin-out { transform-origin: 200px 200px; animation: spin 70s linear infinite reverse; }
+  .orbit a circle { transition: r .2s ease; }
+  .orbit a:hover circle, .orbit a:focus-visible circle { r: 15; }
+  .orbit a:focus-visible { outline: none; }
+  .orbit a:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+  .orbit:hover .spin-in, .orbit:hover .spin-out,
+  .orbit:focus-within .spin-in, .orbit:focus-within .spin-out { animation-play-state: paused; }
+  .legend { color: var(--mist); font-size: 0.9375rem; margin: 0.75rem 0 0; text-align: center; }
+  .legend i { display: inline-block; width: .7em; height: .7em; border-radius: 50%; vertical-align: -0.05em; margin-right: .35em; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Projects */
+  section.group { padding: 3.5rem 0 1rem; }
+  .group h2 {
+    font: 700 clamp(1.6rem, 3.4vw, 2.25rem)/1.1 var(--display);
+    font-variation-settings: "wdth" 85;
+    margin: 0 0 0.5rem;
+  }
+  .group > p { color: var(--mist); margin: 0 0 1.5rem; max-width: 38rem; }
+  .project {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 2rem;
+  }
+  .project:target { background: linear-gradient(90deg, rgba(47,75,255,.07), transparent 70%); }
+  .dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; margin-top: 0.55rem; }
+  .mine .dot { background: var(--cobalt); }
+  .team .dot { background: var(--lilac); }
+  .project h3 {
+    font: 700 1.5rem/1.2 var(--display);
+    font-variation-settings: "wdth" 90;
+    margin: 0;
+  }
+  .project h3 a { text-decoration: none; }
+  .project h3 a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+  .owner { color: var(--mist); font-size: 0.9375rem; margin: 0.35rem 0 0; }
+  .desc { margin: 0 0 0.6rem; max-width: 38rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; list-style: none; }
+  .stack li { font-size: 0.875rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .private { font-style: italic; color: var(--mist); font-size: 0.9375rem; margin: 0.6rem 0 0; }
+
+  footer { padding: 4rem 0 3rem; color: var(--mist); }
+  footer p { margin: 0; }
+
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 2.5rem; }
+    .orbit { justify-self: center; max-width: 22rem; }
+    .project { grid-template-columns: 1.25rem minmax(0, 1fr); }
+    .project .body { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin-in, .spin-out { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Aris <span>Kouache</span></h1>
+      <p class="intro">I study artificial intelligence at ENSIA in Algeria. I build things people can see and use: desktop overlays, web apps and AI assistants.</p>
+      <div class="links">
+        <a href="https://github.com/kouAris">GitHub</a>
+        <a href="#mine">Projects</a>
+      </div>
+    </div>
+
+    <figure class="orbit" style="margin:0">
+      <svg viewBox="0 0 400 400" role="group" aria-label="Map of my projects: my own projects on the inner ring, team projects on the outer ring">
+        <circle class="ring" cx="200" cy="200" r="95"/>
+        <circle class="ring" cx="200" cy="200" r="175"/>
+        <circle cx="200" cy="200" r="34" fill="var(--ink)"/>
+        <text x="200" y="207" text-anchor="middle" fill="var(--paper)" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="20">AK</text>
+        <g class="spin-in">
+          <a href="#orbit" aria-label="Orbit"><title>Orbit</title><circle cx="295" cy="200" r="11" fill="var(--cobalt)"/></a>
+          <a href="#wai" aria-label="WAI"><title>WAI / وعي</title><circle cx="105" cy="200" r="11" fill="var(--cobalt)"/></a>
+        </g>
+        <g class="spin-out">
+          <a href="#tradepilot" aria-label="TradePilot"><title>TradePilot</title><circle cx="200" cy="25" r="11" fill="var(--lilac)"/></a>
+          <a href="#dlala" aria-label="Dlala"><title>Dlala</title><circle cx="375" cy="200" r="11" fill="var(--lilac)"/></a>
+          <a href="#darija" aria-label="Algerian Darija Addiction Assistant"><title>Algerian Darija Addiction Assistant</title><circle cx="200" cy="375" r="11" fill="var(--lilac)"/></a>
+          <a href="#security" aria-label="Security Awareness Page"><title>Security Awareness Page</title><circle cx="25" cy="200" r="11" fill="var(--lilac)"/></a>
+        </g>
+      </svg>
+      <figcaption class="legend"><i style="background:var(--cobalt)"></i>My projects &nbsp; <i style="background:var(--lilac)"></i>Team projects</figcaption>
+    </figure>
+  </header>
+
+  <section class="group" id="mine" aria-labelledby="mine-h">
+    <h2 id="mine-h">My projects</h2>
+    <p>Things I started and built myself.</p>
+
+    <article class="project mine" id="orbit">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3><a href="https://github.com/kouAris/orbit">Orbit</a></h3>
+        <p class="owner">Windows desktop app</p>
+      </div>
+      <div class="body">
+        <p class="desc">A desktop overlay that moves with your Spotify music. Album art orbits with rays that follow the sound, lyrics stay in sync, and you can arrange everything in a layout editor or write your own elements.</p>
+        <ul class="stack"><li>Electron</li><li>JavaScript</li><li>Python</li></ul>
+      </div>
+    </article>
+
+    <article class="project mine" id="wai">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3>WAI / وعي</h3>
+        <p class="owner">Web app</p>
+      </div>
+      <div class="body">
+        <p class="desc">A mobile-first, chat-first web app for an addiction-support assistant, in English, French and Arabic. It keeps an SOS button on every screen and adds a craving tool, personal reasons and progress badges.</p>
+        <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li></ul>
+        <p class="private">Private repository</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="group" id="team" aria-labelledby="team-h">
+    <h2 id="team-h">Team projects</h2>
+    <p>Projects I worked on with classmates at ENSIA.</p>
+
+    <article class="project team" id="tradepilot">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3><a href="https://github.com/arslenedjellouli/Trade-Pilot">TradePilot</a></h3>
+        <p class="owner">With arslenedjellouli</p>
+      </div>
+      <div class="body">
+        <p class="desc">An AI workspace that turns a product image or rough notes into reviewed, multilingual product sheets ready for export, with compliance help along the way.</p>
+        <ul class="stack"><li>Django</li><li>React</li><li>Python</li></ul>
+      </div>
+    </article>
+
+    <article class="project team" id="dlala">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3><a href="https://github.com/arslenedjellouli/Software-Engineering-Project">Dlala</a></h3>
+        <p class="owner">With arslenedjellouli</p>
+      </div>
+      <div class="body">
+        <p class="desc">A full-stack marketplace with accounts, listings and forms, built for our software engineering course.</p>
+        <ul class="stack"><li>Django</li><li>React</li><li>TypeScript</li><li>Tailwind</li></ul>
+      </div>
+    </article>
+
+    <article class="project team" id="darija">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3>Algerian Darija Addiction Assistant</h3>
+        <p class="owner">With Ryme-ab</p>
+      </div>
+      <div class="body">
+        <p class="desc">A safety-aware conversational assistant that understands Algerian Darija and gives culturally appropriate answers for addiction prevention, support and health education.</p>
+        <ul class="stack"><li>Python</li><li>RAG</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li></ul>
+        <p class="private">Private repository</p>
+      </div>
+    </article>
+
+    <article class="project team" id="security">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <h3>Security Awareness Page</h3>
+        <p class="owner">With MehdiHaddoud701</p>
+      </div>
+      <div class="body">
+        <p class="desc">A web page that teaches everyday security habits.</p>
+        <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <p class="private">Private repository</p>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <p>Find me on <a href="https://github.com/kouAris">GitHub</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
